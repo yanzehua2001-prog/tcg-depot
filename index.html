@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TCG Depot | Pokemon Sealed Products Australia</title>
+    <meta
+      name="description"
+      content="Buy Pokemon TCG sealed products in Australia, including booster boxes, Elite Trainer Boxes, booster bundles, tins and Japanese sealed products."
+    />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta property="og:title" content="TCG Depot | Pokemon Sealed Products Australia" />
+    <meta
+      property="og:description"
+      content="Pokemon TCG booster boxes, ETBs, bundles, tins and Japanese sealed products with secure card checkout."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="__SITE_URL__/assets/sealed-products-hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "TCG Depot",
+        "description": "Pokemon TCG sealed products in Australia, including booster boxes, Elite Trainer Boxes, booster bundles and Japanese sealed products.",
+        "url": "__SITE_URL__/",
+        "image": "__SITE_URL__/assets/sealed-products-hero.png",
+        "areaServed": "Australia",
+        "paymentAccepted": "Credit Card",
+        "currenciesAccepted": "AUD"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="TCG Depot home">
+        <span class="brand-logo">TD</span>
+        <span>TCG Depot</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#products">Search</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" aria-label="Open search" data-focus-search>
+          <i data-lucide="search"></i>
+        </button>
+        <button class="cart-button" type="button" aria-label="Open cart" data-open-checkout>
+          <i data-lucide="shopping-cart"></i>
+          <span id="cartCount">0</span>
+        </button>
+        <button class="icon-button menu-button" type="button" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="collection" id="products" aria-labelledby="pageTitle">
+        <div class="breadcrumbs">
+          <a href="#top">&lt;- Home</a>
+        </div>
+
+        <div class="collection-title">
+          <div>
+            <h1 id="pageTitle">Pokemon Sealed Products</h1>
+            <p><span id="productCount">0</span> products</p>
+          </div>
+          <div class="search-wrap">
+            <button class="search-label" type="button" data-focus-search>
+              <i data-lucide="search"></i>
+              Search
+            </button>
+            <input id="searchInput" type="search" placeholder="Search products..." />
+          </div>
+        </div>
+
+        <div class="catalogue-tools">
+          <div class="brand-tabs" aria-label="Brand filter">
+            <button class="brand-tab" type="button" data-brand="all">All</button>
+            <button class="brand-tab featured" type="button" data-brand="featured">Featured</button>
+            <button class="brand-tab active" type="button" data-brand="pokemon">Pokemon</button>
+            <button class="brand-tab" type="button" data-brand="one-piece">One Piece</button>
+            <button class="brand-tab" type="button" data-brand="riftbound">Riftbound</button>
+            <button class="brand-tab" type="button" data-brand="mtg">MTG</button>
+            <button class="brand-tab" type="button" data-brand="yugioh">Yu-Gi-Oh</button>
+            <button class="brand-tab" type="button" data-brand="lorcana">Lorcana</button>
+          </div>
+
+          <label class="sort-box">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="newest">Newest</option>
+              <option value="priceAsc">Price low to high</option>
+              <option value="priceDesc">Price high to low</option>
+              <option value="az">A-Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="checkout is-hidden" id="checkout" aria-hidden="true">
+        <div>
+          <p class="eyebrow">Post only</p>
+          <h2>Checkout</h2>
+          <p id="cartSummary">Your cart is empty.</p>
+          <a class="shop-checkout is-disabled" id="shopCheckoutButton" href="#" target="_blank" rel="noreferrer">
+            <i data-lucide="external-link"></i>
+            Secure shop checkout
+          </a>
+          <p class="checkout-help" id="checkoutHelp">
+            Enter your postal address first. Card details are completed on the secure shop payment page.
+          </p>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+          <label>
+            Name
+            <input name="name" autocomplete="name" required />
+          </label>
+          <label>
+            Email or phone
+            <input name="contact" required />
+          </label>
+          <label>
+            Street address
+            <input name="address" autocomplete="street-address" required />
+          </label>
+          <div class="address-grid">
+            <label>
+              Suburb
+              <input name="suburb" autocomplete="address-level2" required />
+            </label>
+            <label>
+              State
+              <input name="state" autocomplete="address-level1" required />
+            </label>
+            <label>
+              Postcode
+              <input name="postcode" autocomplete="postal-code" inputmode="numeric" required />
+            </label>
+          </div>
+          <label>
+            Notes
+            <textarea name="notes" rows="4" placeholder="Quantity, preorder questions, delivery instructions..."></textarea>
+          </label>
+          <button class="primary-button" type="submit">
+            <i data-lucide="arrow-right"></i>
+            Continue to payment
+          </button>
+        </form>
+        <div class="payment-panel is-hidden" id="paymentPanel" aria-hidden="true">
+          <p class="eyebrow">Secure payment</p>
+          <h3>Card payment</h3>
+          <p>Use the secure shop checkout to enter your card number and complete payment.</p>
+          <a class="primary-button" id="paymentLink" href="#" target="_blank" rel="noreferrer">
+            <i data-lucide="credit-card"></i>
+            Pay by card
+          </a>
+          <button class="secondary-button" id="emailOrderButton" type="button">
+            Send order first
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="brand-logo">TD</span>
+        <div>
+          <strong>TCG Depot</strong>
+          <p>Your local source for sealed TCG products, preorders and collector boxes.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <a href="#products">All Products</a>
+        <a href="#products">Pokemon</a>
+        <a href="#products">Japanese Sealed</a>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <button class="footer-link" type="button" data-open-checkout>Contact Us</button>
+        <button class="footer-link" type="button" data-open-checkout>Preorders</button>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <button class="footer-link" type="button" data-open-checkout>Login</button>
+        <button class="footer-link" type="button" data-open-checkout>Register</button>
+      </div>
+    </footer>
+
+    <template id="productTemplate">
+      <article class="product-card">
+        <a class="product-media" href="#products">
+          <span class="product-art">
+            <span class="box box-main"></span>
+            <span class="box box-side"></span>
+          </span>
+          <span class="product-badge"></span>
+        </a>
+        <div class="product-info">
+          <a class="product-title-link" href="#products">
+            <h2></h2>
+          </a>
+          <strong class="price"></strong>
+          <p class="stock"></p>
+          <div class="card-actions">
+            <button class="wishlist" type="button" aria-label="Add to Wishlist">
+              <i data-lucide="heart"></i>
+            </button>
+            <button class="add-cart" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

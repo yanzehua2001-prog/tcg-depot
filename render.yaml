@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tcg-depot
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: POSTAGE_AUD
+        value: "12"
+      - key: SITE_URL
+        sync: false
